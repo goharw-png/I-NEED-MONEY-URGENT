@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I NEED MONEY</title>
+<style>body{font-family:system-ui,sans-serif;background:#f2f5f8;color:#172435;margin:0;padding:20px}main{max-width:620px;margin:40px auto;background:white;padding:24px;border-radius:16px}h1{color:#145c43}label{display:block;margin:16px 0 6px}input,select,button{box-sizing:border-box;width:100%;padding:12px;font:inherit;border:1px solid #9aa9b5;border-radius:8px}button{margin-top:18px;background:#145c43;color:white;cursor:pointer}section{margin-top:24px;padding:16px;background:#eaf5ee;border-radius:8px}</style></head>
+<body><main><h1>I NEED MONEY</h1><p>Explore free-start business ideas. This starter uses a fixed idea library, not a live AI model.</p>
+<form method="post"><label for="location">Your area</label><input id="location" name="location" placeholder="e.g. Jammu" maxlength="100" required value="{{ location }}">
+<label for="category">Business category</label><select id="category" name="category">{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select>
+<button type="submit">Generate idea</button></form>
+{% if result %}<section><h2>{{ result.title }}</h2><p>Area: {{ location }}</p><p><strong>First step:</strong> {{ result.step }}</p><p>Check local demand and ask a trusted adult about safe, age-appropriate opportunities. Earnings are not guaranteed.</p></section>{% endif %}
+</main></body></html>
